@@ -48,12 +48,16 @@ public class Personaggio extends Entita{
 
     //Metodi
     //Metodo per far alzare di livello il personaggio
-    //TODO: Continuare con gli altri livelli superiori a 10 (SARA) (Trovare anche una formula base)
     public void upLvl(){
         int c=0;
+        //r - quanto aumentare in percentuale la formula per vedere quanti mostri uccidere per upLvL
+        double r = 0.09 + (0.13 - 0.09) * Math.random();
+        int mostriDaUccidere = (int) (10 * (Math.pow(1+r,lvl-10)));
+
         if (mostriUccisi==1 && lvl==0) c++; //Per il totorial || lvl 0 --> 1 mostro
         else if (mostriUccisi==5 && lvl<=7) c++; //lvl 1-7 --> 5 mostri
         else if (mostriUccisi==10 && lvl<=10) c++; //lvl 7-10 --> 10 mostri
+        else if (mostriUccisi >= mostriDaUccidere) c++;
 
         totMostriUccisi+=mostriUccisi;
         if (c!=0) {

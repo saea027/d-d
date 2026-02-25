@@ -8,6 +8,8 @@
 
 //TODO: COMMENTI PER SPIEGAZIONE (Anche alla fine spiegare tutto)
 
+//TODO: Si può fare che dopo tot livelli fatti i mostri aumentano come categoria (new type mostri) (SARA)
+
 import java.util.Scanner;
 
 public class Main {
